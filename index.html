@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Formation Lab — CS460 Final Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Formation Lab</h1>
+    <div id="scoreboard">
+      <span class="team-name" id="home-name"></span>
+      <span id="score">0 – 0</span>
+      <span class="team-name" id="away-name"></span>
+      <span id="clock">00:00</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="view">
+      <canvas id="c"></canvas>
+      <div id="hint">Before kickoff: drag players to reshape the formation. Click a player to select.</div>
+      <div id="feed"></div>
+    </section>
+
+    <aside id="panel">
+      <div class="card">
+        <h2>Match</h2>
+        <div class="row">
+          <button id="play">▶ Play</button>
+          <button id="reset">↺ Reset</button>
+        </div>
+        <label>Speed <span id="speed-val">10×</span>
+          <input id="speed" type="range" min="1" max="60" value="10">
+        </label>
+        <table id="stats"></table>
+      </div>
+
+      <div class="card">
+        <h2>Formations</h2>
+        <div class="row">
+          <label class="grow"><span id="home-label"></span>
+            <select id="home-form"></select></label>
+          <label class="grow"><span id="away-label"></span>
+            <select id="away-form"></select></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Roster</h2>
+        <div class="tabs">
+          <button data-team="0" class="tab active"></button>
+          <button data-team="1" class="tab"></button>
+        </div>
+        <div id="team-ovr"></div>
+        <h3>Starting XI</h3>
+        <table id="starters" class="roster"></table>
+        <h3>Bench <small>(select a starter, then click a sub)</small></h3>
+        <table id="bench" class="roster"></table>
+        <h3>Staff</h3>
+        <table id="staff" class="roster"></table>
+      </div>
+
+      <div class="card" id="player-card" hidden>
+        <h2 id="pc-name"></h2>
+        <div id="pc-meta"></div>
+        <div id="pc-attrs"></div>
+      </div>
+
+      <div class="card">
+        <h2>Test formations</h2>
+        <p class="muted">Runs every formation for the selected team against the other team’s current setup.</p>
+        <div class="row">
+          <label class="grow">Matches each
+            <select id="n-matches"><option>5</option><option selected>10</option><option>25</option><option>50</option></select></label>
+          <button id="run-test">Run test</button>
+        </div>
+        <div id="progress"></div>
+        <table id="results"></table>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
